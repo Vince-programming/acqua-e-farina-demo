@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1c120d">
+<title>Pizzeria Acqua e Farina · Palestrina — Menu digitale (anteprima demo)</title>
+<meta name="description" content="Anteprima demo del menu digitale di Pizzeria Acqua e Farina, Via Santa Maria 18, Palestrina. Menu e prezzi di esempio personalizzabili.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23d9663b'/%3E%3Ccircle cx='32' cy='32' r='23' fill='%23f3d58a'/%3E%3Ccircle cx='24' cy='26' r='4' fill='%23b8352a'/%3E%3Ccircle cx='40' cy='30' r='4' fill='%23b8352a'/%3E%3Ccircle cx='30' cy='41' r='4' fill='%23b8352a'/%3E%3C/svg%3E">
+<style>
+:root{
+  --espresso:#1c120d; --espresso-2:#261812; --charcoal:#221a16;
+  --cream:#f7f1e6; --cream-2:#efe6d6; --card:#fffdf9;
+  --ink:#241812; --muted:#6f6259; --line:#e8dccb;
+  --terra:#c9502f; --terra-2:#b23f22; --tomato:#d8452f;
+  --gold:#d9b46a; --green:#1f9d55; --green-2:#178245;
+  --serif:"Playfair Display", Georgia, "Times New Roman", serif;
+  --sans:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+body{margin:0; font-family:var(--sans); background:var(--cream); color:var(--ink); line-height:1.55; padding-bottom:110px}
+img,svg{max-width:100%}
+a{color:inherit}
+button{font:inherit}
+.wrap{width:min(1120px, 100% - 40px); margin-inline:auto}
+.serif{font-family:var(--serif)}
+
+/* banner */
+.demo-banner{background:#2b1b13; color:#e9d3b4; text-align:center; font-size:13px; padding:9px 16px; letter-spacing:.01em; border-bottom:1px solid rgba(217,180,106,.18)}
+
+/* header */
+.site-header{position:sticky; top:0; z-index:40; background:rgba(28,18,13,.94); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid rgba(255,255,255,.06)}
+.nav{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:12px 0}
+.brand{display:flex; align-items:center; gap:12px; text-decoration:none; color:#f8efe3}
+.brand .logo{width:40px; height:40px; flex:none}
+.brand strong{display:block; font-family:var(--serif); font-size:21px; line-height:1.1; font-weight:700}
+.brand span{display:block; font-size:13px; color:#c9b39c}
+.nav-links{display:none; gap:26px; align-items:center}
+.nav-links a{color:#e6d6c4; text-decoration:none; font-size:15px; font-weight:500}
+.nav-links a:hover{color:#fff}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border-radius:999px; padding:13px 22px; font-weight:700; text-decoration:none; border:1.5px solid transparent; cursor:pointer; transition:transform .15s ease, background .15s ease, box-shadow .15s ease; line-height:1.2; white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn-terra{background:var(--terra); color:#fff; box-shadow:0 8px 20px rgba(201,80,47,.28)}
+.btn-terra:hover{background:var(--terra-2)}
+.btn-ghost{background:transparent; color:#f6ebdd; border-color:rgba(246,235,221,.28)}
+.btn-ghost:hover{border-color:rgba(246,235,221,.6)}
+.btn-outline{background:transparent; color:var(--ink); border-color:#d9cbb8}
+.btn-green{background:var(--green); color:#fff}
+.btn-green:hover{background:var(--green-2)}
+.btn-sm{padding:10px 18px; font-size:15px}
+.btn-call{padding:11px 20px}
+
+/* hero */
+.hero{position:relative; overflow:hidden; color:#f8efe3; background:
+  radial-gradient(900px 500px at 85% 20%, rgba(201,80,47,.28), transparent 60%),
+  radial-gradient(700px 400px at 0% 100%, rgba(217,180,106,.10), transparent 60%),
+  var(--espresso)}
+.hero::before{content:""; position:absolute; inset:0; opacity:.07; background-image:radial-gradient(#f3d9b0 1px, transparent 1.4px); background-size:22px 22px; pointer-events:none}
+.hero-grid{position:relative; display:grid; gap:32px; padding:44px 0 40px}
+.eyebrow{font-size:13px; letter-spacing:.18em; text-transform:uppercase; font-weight:700; color:var(--gold); margin:0 0 14px}
+.hero h1{font-family:var(--serif); font-weight:800; font-size:clamp(42px, 11vw, 72px); line-height:1.02; margin:0 0 20px; letter-spacing:-.01em}
+.hero .lead{font-size:18px; color:#e3d3c2; max-width:520px; margin:0 0 22px}
+.rating{display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; margin-bottom:26px}
+.stars{color:#e8b84a; letter-spacing:2px; font-size:17px}
+.rating strong{font-size:16px}
+.rating .svc{color:#e3d3c2; font-size:15px}
+.hero-cta{display:flex; flex-wrap:wrap; gap:12px}
+.hero-phone{margin:20px 0 0; font-size:15px; color:#d9c6b3}
+.hero-phone a{color:#fff; font-weight:700; text-underline-offset:3px}
+.hero-art{position:relative; border-radius:28px; background:linear-gradient(160deg, #33211a, #241610); border:1px solid rgba(255,255,255,.06); min-height:300px; display:grid; place-items:center; overflow:hidden; padding:28px 20px 84px}
+.hero-art .pizza{width:min(260px, 70vw); height:auto; filter:drop-shadow(0 24px 30px rgba(0,0,0,.45))}
+.hero-art .caption{position:absolute; left:24px; right:24px; bottom:22px}
+.hero-art .caption small{display:block; font-size:12px; letter-spacing:.18em; color:var(--gold); font-weight:700}
+.hero-art .caption b{font-family:var(--serif); font-size:22px; font-weight:700}
+
+/* services strip */
+.services{background:var(--cream-2); border-bottom:1px solid var(--line)}
+.services .wrap{display:grid; gap:18px; padding:22px 0}
+.services div b{display:block; font-size:15px}
+.services div span{color:var(--muted); font-size:14px}
+
+/* sections */
+section{scroll-margin-top:76px}
+.menu{padding:48px 0 40px}
+.kicker{font-size:13px; letter-spacing:.18em; text-transform:uppercase; font-weight:700; color:#8a7563; margin:0 0 10px}
+h2{font-family:var(--serif); font-weight:700; font-size:clamp(32px, 7vw, 46px); line-height:1.08; margin:0 0 14px; letter-spacing:-.01em}
+.sub{color:var(--muted); font-size:17px; max-width:620px; margin:0 0 18px}
+.pill{display:inline-block; background:#efe0c4; color:#6b4a22; font-size:14px; font-weight:600; padding:7px 14px; border-radius:999px; margin-bottom:22px}
+.tabs{display:flex; gap:10px; overflow-x:auto; padding:4px 20px 10px; margin:0 -20px 18px; scrollbar-width:none; -webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none; border:1px solid #e3d6c3; background:var(--card); color:var(--ink); border-radius:999px; padding:11px 18px; font-weight:600; font-size:16px; cursor:pointer; transition:background .15s, color .15s}
+.tab[aria-selected="true"]{background:var(--espresso); color:#fbf4ea; border-color:var(--espresso)}
+.grid{display:grid; gap:14px}
+.item{display:flex; align-items:center; justify-content:space-between; gap:14px; background:var(--card); border:1px solid #ece1d1; border-radius:20px; padding:18px 18px 18px 20px; box-shadow:0 1px 0 rgba(60,40,20,.03)}
+.item h3{margin:0 0 4px; font-size:19px; font-weight:700; letter-spacing:-.005em}
+.item p{margin:0; color:var(--muted); font-size:15px}
+.item-side{display:flex; flex-direction:column; align-items:flex-end; gap:10px; flex:none}
+.price{color:var(--tomato); font-weight:700; font-size:18px}
+.qty{display:flex; align-items:center; gap:8px}
+.qb{width:46px; height:46px; border-radius:50%; border:0; background:var(--espresso); color:#fff; font-size:24px; line-height:1; display:grid; place-items:center; cursor:pointer; transition:transform .12s, background .15s}
+.qb:active{transform:scale(.92)}
+.qb.minus{background:#efe4d3; color:var(--ink)}
+.qn{min-width:18px; text-align:center; font-weight:700; font-size:17px}
+
+/* info */
+.info{padding:20px 0 56px}
+.info-grid{display:grid; gap:18px}
+.card{background:var(--card); border:1px solid #ece1d1; border-radius:26px; padding:26px 22px}
+.card .kicker{margin-bottom:8px}
+.card h2{font-size:clamp(30px, 6.5vw, 40px)}
+.addr{font-weight:700; font-size:18px; margin:0 0 12px}
+.card .muted{color:var(--muted); margin:0 0 20px}
+.row-btns{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:20px}
+.map{border-radius:18px; overflow:hidden; background:#e6dccb; aspect-ratio: 4 / 3.1}
+.map iframe{width:100%; height:100%; border:0; display:block}
+.hours{list-style:none; margin:18px 0 22px; padding:0}
+.hours li{display:flex; justify-content:space-between; gap:12px; padding:13px 0; border-bottom:1px solid var(--line); font-size:16px}
+.hours li b{font-weight:700}
+
+/* qr */
+.qr-sec{background:var(--espresso); color:#f6ebdd; padding:56px 0; position:relative; overflow:hidden}
+.qr-sec::before{content:""; position:absolute; inset:0; opacity:.06; background-image:radial-gradient(#f3d9b0 1px, transparent 1.4px); background-size:22px 22px}
+.qr-grid{position:relative; display:grid; gap:32px; align-items:center}
+.qr-sec .kicker{color:var(--gold)}
+.qr-sec .sub{color:#d8c6b4}
+.steps{list-style:none; padding:0; margin:26px 0 0; display:grid; gap:20px}
+.steps li{display:flex; gap:16px}
+.steps .n{flex:none; width:42px; height:42px; border-radius:50%; background:var(--terra); color:#fff; display:grid; place-items:center; font-weight:700}
+.steps b{display:block; font-size:17px}
+.steps span{color:#cdbba9; font-size:15px}
+.qr-card{background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); border-radius:26px; padding:22px}
+.qr-paper{background:var(--cream); color:var(--ink); border-radius:20px; padding:22px 20px 24px; text-align:center}
+.qr-paper small{color:#7a6a5c; font-size:14px}
+.qr-paper .qr{width:min(240px, 70%); margin:14px auto; background:#fff; padding:10px; border-radius:8px}
+.qr-paper .qr svg{display:block; width:100%; height:auto}
+.qr-paper h3{font-family:var(--serif); font-size:28px; margin:6px 0 2px}
+.qr-paper p{margin:0; color:#7a6a5c; font-size:14px}
+.qr-note{color:#cdbba9; font-size:14px; margin:14px 4px 0}
+
+/* footer */
+footer{background:#160e0a; color:#e9dccd; padding:40px 0 36px}
+footer b{font-size:17px}
+footer p{margin:6px 0}
+.foot-links{display:flex; gap:18px; flex-wrap:wrap; margin:14px 0}
+.foot-links a{font-weight:600; text-underline-offset:3px}
+footer .fine{color:#a3907f; font-size:14px; margin-top:14px}
+
+/* cart bar */
+.cartbar{position:fixed; left:12px; right:12px; bottom:calc(12px + env(safe-area-inset-bottom)); z-index:50; display:flex; align-items:center; justify-content:space-between; gap:12px; background:#1f1511; color:#fbf4ea; border-radius:22px; padding:10px 10px 10px 20px; box-shadow:0 16px 40px rgba(20,10,5,.35); transform:translateY(140%); transition:transform .28s cubic-bezier(.2,.8,.2,1); cursor:pointer; border:1px solid rgba(255,255,255,.06)}
+.cartbar.show{transform:none}
+.cartbar .lbl{font-size:14px; color:#e8d8c6; white-space:nowrap}
+.cartbar .tot{font-weight:800; font-size:18px}
+.cartbar .btn{padding:13px 18px; font-size:16px}
+
+/* sheet */
+.backdrop{position:fixed; inset:0; background:rgba(15,8,5,.55); z-index:60; opacity:0; pointer-events:none; transition:opacity .25s}
+.backdrop.show{opacity:1; pointer-events:auto}
+.sheet{position:fixed; left:0; right:0; bottom:0; z-index:70; background:var(--cream); border-radius:26px 26px 0 0; padding:10px 22px calc(22px + env(safe-area-inset-bottom)); transform:translateY(105%); transition:transform .3s cubic-bezier(.2,.8,.2,1); max-height:86vh; display:flex; flex-direction:column; box-shadow:0 -20px 50px rgba(0,0,0,.3)}
+.sheet.show{transform:none}
+.grab{width:48px; height:5px; border-radius:99px; background:#d9ccb9; margin:4px auto 14px}
+.sheet-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:6px}
+.sheet-head h2{font-size:30px; margin:0}
+.close{background:none; border:0; color:var(--muted); font-size:16px; cursor:pointer; padding:8px}
+.sheet-list{overflow:auto; margin:6px 0}
+.srow{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 0; border-bottom:1px solid var(--line)}
+.srow b{display:block; font-size:17px}
+.srow span{color:var(--muted); font-size:14px}
+.sheet-total{display:flex; justify-content:space-between; font-weight:800; font-size:19px; padding:16px 0}
+.sheet .btn{width:100%; padding:17px; font-size:17px; border-radius:16px}
+.sheet .note{margin:12px 0 0; font-size:13px; color:var(--muted); text-align:center}
+.empty{color:var(--muted); padding:20px 0}
+
+@media (min-width:760px){
+  .nav-links{display:flex}
+  .hero-grid{grid-template-columns:1.15fr .85fr; align-items:center; padding:72px 0 64px; gap:48px}
+  .hero-art{min-height:420px}
+  .services .wrap{grid-template-columns:repeat(3,1fr); padding:26px 0}
+  .tabs{padding-left:0; padding-right:0; margin-left:0; margin-right:0; flex-wrap:wrap}
+  .grid{grid-template-columns:1fr 1fr; gap:16px}
+  .info-grid{grid-template-columns:1.1fr .9fr; align-items:start}
+  .qr-grid{grid-template-columns:1.1fr .9fr; gap:56px}
+  .cartbar{left:50%; right:auto; width:min(560px, calc(100% - 32px)); transform:translate(-50%, 160%)}
+  .cartbar.show{transform:translate(-50%, 0)}
+  .sheet{left:50%; right:auto; width:min(520px, 100%); transform:translate(-50%, 105%); border-radius:26px 26px 0 0}
+  .sheet.show{transform:translate(-50%, 0)}
+}
+@media (max-width:380px){ .cartbar .lbl{font-size:13px} .cartbar .btn{padding:12px 14px; font-size:15px} .cartbar{padding-left:16px} }
+@media (prefers-reduced-motion:reduce){ *{transition:none !important; scroll-behavior:auto !important} }
+</style>
+</head>
+<body>
+
+<div class="demo-banner">Anteprima demo per Pizzeria Acqua e Farina · Menu e prezzi di esempio personalizzabili</div>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Acqua e Farina, torna su">
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#c9502f"/><circle cx="32" cy="32" r="25" fill="#e39a45"/><circle cx="32" cy="32" r="20" fill="#f4dc9a"/><circle cx="25" cy="26" r="3.6" fill="#b8352a"/><circle cx="39" cy="25" r="3.2" fill="#b8352a"/><circle cx="33" cy="38" r="3.6" fill="#b8352a"/><circle cx="22" cy="37" r="2.4" fill="#4f7a3a"/><circle cx="42" cy="36" r="2.4" fill="#4f7a3a"/><circle cx="31" cy="20" r="2.2" fill="#fff6df"/></svg>
+      <span><strong>Acqua e Farina</strong><span>Pizzeria · Palestrina</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Principale">
+      <a href="#menu">Menu</a>
+      <a href="#dove">Dove siamo</a>
+      <a href="#qr">Menu QR</a>
+    </nav>
+    <a class="btn btn-terra btn-call" href="tel:+393348277670">Chiama</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Palestrina · Asporto e consegna a domicilio</p>
+        <h1>Pizza artigianale, calda e sincera.</h1>
+        <p class="lead">Pizzeria Acqua e Farina, in Via Santa Maria. Scegli dal menu, componi l'ordine e invialo su WhatsApp in un tocco.</p>
+        <div class="rating">
+          <span class="stars" aria-hidden="true">★★★★★</span>
+          <strong>4,6 ★ su Google</strong>
+          <span class="svc">asporto e consegna a domicilio</span>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-terra" href="#menu">Ordina su WhatsApp</a>
+          <a class="btn btn-ghost" href="tel:+393348277670">Chiama ora</a>
+          <a class="btn btn-ghost" href="#dove">Dove siamo</a>
+        </div>
+        <p class="hero-phone">Telefono e WhatsApp: <a href="tel:+393348277670">+39 334 827 7670</a></p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg class="pizza" viewBox="0 0 300 300">
+          <circle cx="150" cy="150" r="140" fill="#c8642f"/>
+          <circle cx="150" cy="150" r="124" fill="#e39a45"/>
+          <circle cx="150" cy="150" r="108" fill="#c0392b"/>
+          <circle cx="150" cy="150" r="98" fill="#f3dc9c"/>
+          <g fill="#fbf3dc"><circle cx="118" cy="112" r="15"/><circle cx="176" cy="104" r="12"/><circle cx="196" cy="160" r="15"/><circle cx="140" cy="186" r="14"/><circle cx="104" cy="156" r="10"/></g>
+          <g fill="#4f7a3a"><ellipse cx="150" cy="140" rx="8" ry="5" transform="rotate(-30 150 140)"/><ellipse cx="96" cy="128" rx="7" ry="4.5" transform="rotate(20 96 128)"/><ellipse cx="170" cy="196" rx="8" ry="5" transform="rotate(15 170 196)"/><ellipse cx="206" cy="124" rx="6" ry="4"/></g>
+          <g fill="#9e2b22"><circle cx="136" cy="150" r="7"/><circle cx="184" cy="136" r="6"/><circle cx="120" cy="190" r="6"/></g>
+        </svg>
+        <div class="caption"><small>FORNO CALDO</small><b>Impasto, pomodoro, forno.</b></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="services">
+    <div class="wrap">
+      <div><b>Asporto</b><span>Pronto da ritirare in Via Santa Maria</span></div>
+      <div><b>Consegna</b><span>A domicilio, su richiesta</span></div>
+      <div><b>WhatsApp</b><span>Ordine chiaro, senza attese al telefono</span></div>
+    </div>
+  </div>
+
+  <section class="menu" id="menu">
+    <div class="wrap">
+      <p class="kicker">Menu digitale</p>
+      <h2>Scegli, aggiungi, invia.</h2>
+      <p class="sub">Piatti e prezzi di esempio, pensati per una pizzeria italiana. Si possono sostituire con il listino vero della casa.</p>
+      <span class="pill">Menu e prezzi di esempio personalizzabili</span>
+      <div class="tabs" role="tablist" aria-label="Categorie del menu" id="tabs"></div>
+      <div class="grid" id="menuGrid" role="tabpanel" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="info" id="dove">
+    <div class="wrap info-grid">
+      <div class="card">
+        <p class="kicker">Dove siamo</p>
+        <h2>Via Santa Maria, 18</h2>
+        <p class="addr">Via Santa Maria, 18, 00036 Palestrina (RM)</p>
+        <p class="muted">Pizzeria Acqua e Farina · asporto e consegna a domicilio</p>
+        <div class="row-btns">
+          <a class="btn btn-terra" href="https://www.google.com/maps/search/?api=1&amp;query=Pizzeria+Acqua+e+Farina%2C+Via+Santa+Maria+18%2C+00036+Palestrina+RM" target="_blank" rel="noopener">Apri in Google Maps</a>
+          <a class="btn btn-outline" href="tel:+393348277670">Chiama ora</a>
+        </div>
+        <div class="map">
+          <iframe title="Mappa: Pizzeria Acqua e Farina, Via Santa Maria 18, Palestrina" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Via%20Santa%20Maria%2018%2C%2000036%20Palestrina%20RM&amp;output=embed"></iframe>
+        </div>
+      </div>
+      <div class="card" id="orari">
+        <p class="kicker">Orari</p>
+        <h2>Orari da confermare</h2>
+        <p class="muted">Questi orari sono un segnaposto per la demo. Vanno confermati con la pizzeria prima della pubblicazione definitiva.</p>
+        <ul class="hours">
+          <li><span>Lunedì</span><b>Da confermare</b></li>
+          <li><span>Martedì – Domenica</span><b>Da confermare</b></li>
+          <li><span>Asporto e consegna</span><b>Su richiesta</b></li>
+        </ul>
+        <a class="btn btn-green" href="https://wa.me/393348277670?text=Ciao!%20Vorrei%20sapere%20i%20vostri%20orari." target="_blank" rel="noopener">Chiedi su WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="qr-sec" id="qr">
+    <div class="wrap qr-grid">
+      <div>
+        <p class="kicker">Per sala e asporto</p>
+        <h2>Menu QR per i tavoli e i cartoni</h2>
+        <p class="sub">Un QR sul tavolo o sul cartone apre questo menu sul telefono. Il cliente sceglie, aggiunge i piatti e invia l'ordine su WhatsApp, già scritto e pronto da confermare.</p>
+        <ol class="steps">
+          <li><span class="n">1</span><div><b>Scansiona</b><span>Il QR apre il menu digitale, senza app da scaricare.</span></div></li>
+          <li><span class="n">2</span><div><b>Scegli</b><span>Categorie chiare, prezzi visibili, aggiunta con un tocco.</span></div></li>
+          <li><span class="n">3</span><div><b>Invia</b><span>Il riepilogo parte su WhatsApp al +39 334 827 7670.</span></div></li>
+        </ol>
+      </div>
+      <div class="qr-card">
+        <div class="qr-paper">
+          <small>Scansiona e ordina</small>
+          <div class="qr"><svg width="37mm" height="37mm" version="1.1" viewBox="0 0 37 37" xmlns="http://www.w3.org/2000/svg"><path d="M2,2H3V3H2zM3,2H4V3H3zM4,2H5V3H4zM5,2H6V3H5zM6,2H7V3H6zM7,2H8V3H7zM8,2H9V3H8zM14,2H15V3H14zM15,2H16V3H15zM18,2H19V3H18zM20,2H21V3H20zM21,2H22V3H21zM22,2H23V3H22zM23,2H24V3H23zM25,2H26V3H25zM26,2H27V3H26zM28,2H29V3H28zM29,2H30V3H29zM30,2H31V3H30zM31,2H32V3H31zM32,2H33V3H32zM33,2H34V3H33zM34,2H35V3H34zM2,3H3V4H2zM8,3H9V4H8zM12,3H13V4H12zM13,3H14V4H13zM15,3H16V4H15zM16,3H17V4H16zM17,3H18V4H17zM22,3H23V4H22zM24,3H25V4H24zM28,3H29V4H28zM34,3H35V4H34zM2,4H3V5H2zM4,4H5V5H4zM5,4H6V5H5zM6,4H7V5H6zM8,4H9V5H8zM10,4H11V5H10zM11,4H12V5H11zM15,4H16V5H15zM17,4H18V5H17zM18,4H19V5H18zM22,4H23V5H22zM23,4H24V5H23zM28,4H29V5H28zM30,4H31V5H30zM31,4H32V5H31zM32,4H33V5H32zM34,4H35V5H34zM2,5H3V6H2zM4,5H5V6H4zM5,5H6V6H5zM6,5H7V6H6zM8,5H9V6H8zM10,5H11V6H10zM12,5H13V6H12zM13,5H14V6H13zM16,5H17V6H16zM17,5H18V6H17zM18,5H19V6H18zM19,5H20V6H19zM21,5H22V6H21zM24,5H25V6H24zM26,5H27V6H26zM28,5H29V6H28zM30,5H31V6H30zM31,5H32V6H31zM32,5H33V6H32zM34,5H35V6H34zM2,6H3V7H2zM4,6H5V7H4zM5,6H6V7H5zM6,6H7V7H6zM8,6H9V7H8zM10,6H11V7H10zM12,6H13V7H12zM13,6H14V7H13zM14,6H15V7H14zM15,6H16V7H15zM17,6H18V7H17zM19,6H20V7H19zM20,6H21V7H20zM21,6H22V7H21zM22,6H23V7H22zM25,6H26V7H25zM28,6H29V7H28zM30,6H31V7H30zM31,6H32V7H31zM32,6H33V7H32zM34,6H35V7H34zM2,7H3V8H2zM8,7H9V8H8zM10,7H11V8H10zM12,7H13V8H12zM13,7H14V8H13zM17,7H18V8H17zM18,7H19V8H18zM23,7H24V8H23zM24,7H25V8H24zM28,7H29V8H28zM34,7H35V8H34zM2,8H3V9H2zM3,8H4V9H3zM4,8H5V9H4zM5,8H6V9H5zM6,8H7V9H6zM7,8H8V9H7zM8,8H9V9H8zM10,8H11V9H10zM12,8H13V9H12zM14,8H15V9H14zM16,8H17V9H16zM18,8H19V9H18zM20,8H21V9H20zM22,8H23V9H22zM24,8H25V9H24zM26,8H27V9H26zM28,8H29V9H28zM29,8H30V9H29zM30,8H31V9H30zM31,8H32V9H31zM32,8H33V9H32zM33,8H34V9H33zM34,8H35V9H34zM10,9H11V10H10zM11,9H12V10H11zM13,9H14V10H13zM14,9H15V10H14zM17,9H18V10H17zM22,9H23V10H22zM23,9H24V10H23zM24,9H25V10H24zM2,10H3V11H2zM4,10H5V11H4zM5,10H6V11H5zM6,10H7V11H6zM7,10H8V11H7zM8,10H9V11H8zM15,10H16V11H15zM16,10H17V11H16zM17,10H18V11H17zM18,10H19V11H18zM19,10H20V11H19zM24,10H25V11H24zM25,10H26V11H25zM26,10H27V11H26zM28,10H29V11H28zM29,10H30V11H29zM30,10H31V11H30zM31,10H32V11H31zM32,10H33V11H32zM4,11H5V12H4zM5,11H6V12H5zM7,11H8V12H7zM10,11H11V12H10zM11,11H12V12H11zM12,11H13V12H12zM14,11H15V12H14zM16,11H17V12H16zM18,11H19V12H18zM19,11H20V12H19zM20,11H21V12H20zM21,11H22V12H21zM22,11H23V12H22zM23,11H24V12H23zM24,11H25V12H24zM25,11H26V12H25zM28,11H29V12H28zM29,11H30V12H29zM31,11H32V12H31zM32,11H33V12H32zM34,11H35V12H34zM2,12H3V13H2zM4,12H5V13H4zM8,12H9V13H8zM11,12H12V13H11zM13,12H14V13H13zM14,12H15V13H14zM17,12H18V13H17zM18,12H19V13H18zM22,12H23V13H22zM23,12H24V13H23zM30,12H31V13H30zM32,12H33V13H32zM33,12H34V13H33zM2,13H3V14H2zM5,13H6V14H5zM6,13H7V14H6zM9,13H10V14H9zM12,13H13V14H12zM14,13H15V14H14zM16,13H17V14H16zM17,13H18V14H17zM23,13H24V14H23zM24,13H25V14H24zM25,13H26V14H25zM26,13H27V14H26zM27,13H28V14H27zM30,13H31V14H30zM31,13H32V14H31zM32,13H33V14H32zM34,13H35V14H34zM4,14H5V15H4zM8,14H9V15H8zM11,14H12V15H11zM12,14H13V15H12zM19,14H20V15H19zM24,14H25V15H24zM26,14H27V15H26zM27,14H28V15H27zM30,14H31V15H30zM31,14H32V15H31zM33,14H34V15H33zM34,14H35V15H34zM3,15H4V16H3zM6,15H7V16H6zM7,15H8V16H7zM9,15H10V16H9zM10,15H11V16H10zM13,15H14V16H13zM15,15H16V16H15zM16,15H17V16H16zM17,15H18V16H17zM18,15H19V16H18zM19,15H20V16H19zM20,15H21V16H20zM21,15H22V16H21zM22,15H23V16H22zM23,15H24V16H23zM24,15H25V16H24zM25,15H26V16H25zM26,15H27V16H26zM27,15H28V16H27zM28,15H29V16H28zM33,15H34V16H33zM34,15H35V16H34zM3,16H4V17H3zM4,16H5V17H4zM7,16H8V17H7zM8,16H9V17H8zM10,16H11V17H10zM11,16H12V17H11zM14,16H15V17H14zM15,16H16V17H15zM20,16H21V17H20zM22,16H23V17H22zM23,16H24V17H23zM27,16H28V17H27zM28,16H29V17H28zM30,16H31V17H30zM31,16H32V17H31zM32,16H33V17H32zM33,16H34V17H33zM5,17H6V18H5zM7,17H8V18H7zM9,17H10V18H9zM14,17H15V18H14zM16,17H17V18H16zM18,17H19V18H18zM22,17H23V18H22zM23,17H24V18H23zM27,17H28V18H27zM28,17H29V18H28zM29,17H30V18H29zM31,17H32V18H31zM32,17H33V18H32zM4,18H5V19H4zM6,18H7V19H6zM8,18H9V19H8zM9,18H10V19H9zM10,18H11V19H10zM14,18H15V19H14zM15,18H16V19H15zM19,18H20V19H19zM21,18H22V19H21zM24,18H25V19H24zM26,18H27V19H26zM27,18H28V19H27zM29,18H30V19H29zM30,18H31V19H30zM34,18H35V19H34zM2,19H3V20H2zM3,19H4V20H3zM4,19H5V20H4zM5,19H6V20H5zM6,19H7V20H6zM9,19H10V20H9zM10,19H11V20H10zM15,19H16V20H15zM18,19H19V20H18zM19,19H20V20H19zM20,19H21V20H20zM21,19H22V20H21zM22,19H23V20H22zM23,19H24V20H23zM24,19H25V20H24zM25,19H26V20H25zM27,19H28V20H27zM28,19H29V20H28zM29,19H30V20H29zM31,19H32V20H31zM32,19H33V20H32zM34,19H35V20H34zM2,20H3V21H2zM4,20H5V21H4zM5,20H6V21H5zM6,20H7V21H6zM7,20H8V21H7zM8,20H9V21H8zM9,20H10V21H9zM10,20H11V21H10zM11,20H12V21H11zM17,20H18V21H17zM18,20H19V21H18zM19,20H20V21H19zM26,20H27V21H26zM27,20H28V21H27zM29,20H30V21H29zM30,20H31V21H30zM32,20H33V21H32zM3,21H4V22H3zM4,21H5V22H4zM7,21H8V22H7zM9,21H10V22H9zM11,21H12V22H11zM13,21H14V22H13zM15,21H16V22H15zM16,21H17V22H16zM18,21H19V22H18zM21,21H22V22H21zM23,21H24V22H23zM25,21H26V22H25zM27,21H28V22H27zM29,21H30V22H29zM30,21H31V22H30zM31,21H32V22H31zM32,21H33V22H32zM34,21H35V22H34zM2,22H3V23H2zM3,22H4V23H3zM4,22H5V23H4zM7,22H8V23H7zM8,22H9V23H8zM11,22H12V23H11zM12,22H13V23H12zM13,22H14V23H13zM14,22H15V23H14zM15,22H16V23H15zM17,22H18V23H17zM18,22H19V23H18zM19,22H20V23H19zM20,22H21V23H20zM24,22H25V23H24zM25,22H26V23H25zM26,22H27V23H26zM27,22H28V23H27zM29,22H30V23H29zM30,22H31V23H30zM31,22H32V23H31zM2,23H3V24H2zM5,23H6V24H5zM7,23H8V24H7zM10,23H11V24H10zM11,23H12V24H11zM12,23H13V24H12zM13,23H14V24H13zM17,23H18V24H17zM19,23H20V24H19zM20,23H21V24H20zM21,23H22V24H21zM23,23H24V24H23zM25,23H26V24H25zM28,23H29V24H28zM31,23H32V24H31zM34,23H35V24H34zM2,24H3V25H2zM4,24H5V25H4zM5,24H6V25H5zM6,24H7V25H6zM7,24H8V25H7zM8,24H9V25H8zM9,24H10V25H9zM13,24H14V25H13zM15,24H16V25H15zM16,24H17V25H16zM17,24H18V25H17zM18,24H19V25H18zM19,24H20V25H19zM22,24H23V25H22zM27,24H28V25H27zM31,24H32V25H31zM33,24H34V25H33zM2,25H3V26H2zM4,25H5V26H4zM6,25H7V26H6zM7,25H8V26H7zM10,25H11V26H10zM13,25H14V26H13zM14,25H15V26H14zM16,25H17V26H16zM17,25H18V26H17zM20,25H21V26H20zM23,25H24V26H23zM28,25H29V26H28zM29,25H30V26H29zM32,25H33V26H32zM2,26H3V27H2zM5,26H6V27H5zM7,26H8V27H7zM8,26H9V27H8zM9,26H10V27H9zM10,26H11V27H10zM11,26H12V27H11zM12,26H13V27H12zM14,26H15V27H14zM16,26H17V27H16zM17,26H18V27H17zM19,26H20V27H19zM22,26H23V27H22zM24,26H25V27H24zM25,26H26V27H25zM26,26H27V27H26zM27,26H28V27H27zM28,26H29V27H28zM29,26H30V27H29zM30,26H31V27H30zM34,26H35V27H34zM10,27H11V28H10zM12,27H13V28H12zM15,27H16V28H15zM16,27H17V28H16zM18,27H19V28H18zM19,27H20V28H19zM20,27H21V28H20zM21,27H22V28H21zM22,27H23V28H22zM26,27H27V28H26zM30,27H31V28H30zM32,27H33V28H32zM34,27H35V28H34zM2,28H3V29H2zM3,28H4V29H3zM4,28H5V29H4zM5,28H6V29H5zM6,28H7V29H6zM7,28H8V29H7zM8,28H9V29H8zM11,28H12V29H11zM16,28H17V29H16zM17,28H18V29H17zM19,28H20V29H19zM22,28H23V29H22zM23,28H24V29H23zM25,28H26V29H25zM26,28H27V29H26zM28,28H29V29H28zM30,28H31V29H30zM32,28H33V29H32zM33,28H34V29H33zM2,29H3V30H2zM8,29H9V30H8zM10,29H11V30H10zM11,29H12V30H11zM13,29H14V30H13zM15,29H16V30H15zM18,29H19V30H18zM21,29H22V30H21zM22,29H23V30H22zM23,29H24V30H23zM24,29H25V30H24zM25,29H26V30H25zM26,29H27V30H26zM30,29H31V30H30zM31,29H32V30H31zM32,29H33V30H32zM33,29H34V30H33zM2,30H3V31H2zM4,30H5V31H4zM5,30H6V31H5zM6,30H7V31H6zM8,30H9V31H8zM10,30H11V31H10zM11,30H12V31H11zM12,30H13V31H12zM13,30H14V31H13zM20,30H21V31H20zM24,30H25V31H24zM26,30H27V31H26zM27,30H28V31H27zM28,30H29V31H28zM29,30H30V31H29zM30,30H31V31H30zM31,30H32V31H31zM33,30H34V31H33zM2,31H3V32H2zM4,31H5V32H4zM5,31H6V32H5zM6,31H7V32H6zM8,31H9V32H8zM10,31H11V32H10zM15,31H16V32H15zM17,31H18V32H17zM18,31H19V32H18zM20,31H21V32H20zM21,31H22V32H21zM22,31H23V32H22zM25,31H26V32H25zM26,31H27V32H26zM27,31H28V32H27zM30,31H31V32H30zM31,31H32V32H31zM33,31H34V32H33zM34,31H35V32H34zM2,32H3V33H2zM4,32H5V33H4zM5,32H6V33H5zM6,32H7V33H6zM8,32H9V33H8zM10,32H11V33H10zM13,32H14V33H13zM15,32H16V33H15zM16,32H17V33H16zM19,32H20V33H19zM24,32H25V33H24zM28,32H29V33H28zM29,32H30V33H29zM31,32H32V33H31zM2,33H3V34H2zM8,33H9V34H8zM11,33H12V34H11zM13,33H14V34H13zM14,33H15V34H14zM15,33H16V34H15zM16,33H17V34H16zM18,33H19V34H18zM21,33H22V34H21zM22,33H23V34H22zM23,33H24V34H23zM24,33H25V34H24zM30,33H31V34H30zM31,33H32V34H31zM32,33H33V34H32zM2,34H3V35H2zM3,34H4V35H3zM4,34H5V35H4zM5,34H6V35H5zM6,34H7V35H6zM7,34H8V35H7zM8,34H9V35H8zM10,34H11V35H10zM11,34H12V35H11zM13,34H14V35H13zM16,34H17V35H16zM19,34H20V35H19zM20,34H21V35H20zM21,34H22V35H21zM24,34H25V35H24zM26,34H27V35H26zM27,34H28V35H27zM29,34H30V35H29zM33,34H34V35H33z" fill="#000000" fill-opacity="1" fill-rule="nonzero" stroke="none" /></svg></div>
+          <h3>Acqua e Farina</h3>
+          <p>Palestrina · menu digitale</p>
+        </div>
+        <p class="qr-note">Il QR punta a questa pagina. In produzione si stampa su tavoli e cartoni.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>Pizzeria Acqua e Farina</b>
+    <p>Via Santa Maria, 18, 00036 Palestrina (RM)</p>
+    <div class="foot-links">
+      <a href="tel:+393348277670">+39 334 827 7670</a>
+      <a href="https://wa.me/393348277670" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="#menu">Menu</a>
+    </div>
+    <p class="fine">Anteprima demo · menu e prezzi di esempio personalizzabili</p>
+  </div>
+</footer>
+
+<div class="cartbar" id="cartbar" role="button" tabindex="0" aria-label="Apri il riepilogo dell'ordine">
+  <div>
+    <div class="lbl" id="cartLabel">Il tuo ordine · 0 articoli</div>
+    <div class="tot" id="cartTotal">€0,00</div>
+  </div>
+  <a class="btn btn-green" id="cartSend" href="#" target="_blank" rel="noopener">Invia su WhatsApp</a>
+</div>
+
+<div class="backdrop" id="backdrop"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true">
+  <div class="grab"></div>
+  <div class="sheet-head">
+    <h2 id="sheetTitle">Il tuo ordine</h2>
+    <button class="close" id="sheetClose" type="button">Chiudi</button>
+  </div>
+  <div class="sheet-list" id="sheetList"></div>
+  <div class="sheet-total"><span>Totale</span><span id="sheetTotal">€0,00</span></div>
+  <a class="btn btn-green" id="sheetSend" href="#" target="_blank" rel="noopener">Invia su WhatsApp</a>
+  <p class="note">Si apre WhatsApp con l'ordine già scritto: basta confermare l'invio.</p>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var PHONE = "393348277670";
+  var MENU = [
+    { id: "classiche", name: "Pizze Classiche", items: [
+      ["Margherita", "Pomodoro, mozzarella, basilico", 6.5],
+      ["Marinara", "Pomodoro, aglio, origano", 5.5],
+      ["Napoli", "Pomodoro, mozzarella, acciughe, origano", 7.5],
+      ["Diavola", "Pomodoro, mozzarella, salame piccante", 8],
+      ["Prosciutto e funghi", "Pomodoro, mozzarella, prosciutto cotto, funghi", 8],
+      ["Capricciosa", "Pomodoro, mozzarella, prosciutto, funghi, carciofi, olive", 9],
+      ["Quattro formaggi", "Mozzarella, gorgonzola, fontina, parmigiano", 8.5],
+      ["Wurstel e patatine", "Pomodoro, mozzarella, wurstel, patatine", 8]
+    ]},
+    { id: "speciali", name: "Pizze Speciali", items: [
+      ["Boscaiola", "Mozzarella, funghi, salsiccia", 8.5],
+      ["Bufalina", "Pomodoro, mozzarella di bufala, basilico", 9.5],
+      ["Parma", "Pomodoro, mozzarella, prosciutto di Parma, rucola, scaglie", 10.5],
+      ["Tartufo", "Mozzarella, funghi, crema di tartufo", 10],
+      ["Ortolana", "Mozzarella, verdure grigliate di stagione", 8.5],
+      ["Calzone classico", "Pomodoro, mozzarella, prosciutto cotto", 8]
+    ]},
+    { id: "fritti", name: "Fritti & Supplì", items: [
+      ["Supplì al telefono", "Riso, ragù, mozzarella filante", 2],
+      ["Supplì cacio e pepe", "Riso, pecorino, pepe nero", 2.5],
+      ["Crocchè di patate", "Patate, prezzemolo, formaggio", 1.5],
+      ["Fiori di zucca", "Pastella croccante, mozzarella e alici", 2.5],
+      ["Olive ascolane", "Sei pezzi, carne e pangrattato", 4],
+      ["Patatine fritte", "Porzione croccante", 3.5]
+    ]},
+    { id: "bevande", name: "Bevande", items: [
+      ["Acqua 50 cl", "Naturale o frizzante", 1],
+      ["Coca-Cola 33 cl", "Lattina", 2.5],
+      ["Fanta 33 cl", "Lattina", 2.5],
+      ["Birra Moretti", "Bottiglia 33 cl", 3.5],
+      ["Birra Peroni", "Bottiglia 33 cl", 3.5],
+      ["Vino della casa", "Calice", 3]
+    ]}
+  ];
+
+  var byName = {};
+  var order = []; // names in insertion order
+  var qty = {};
+  MENU.forEach(function (c) { c.items.forEach(function (it) { byName[it[0]] = { name: it[0], desc: it[1], price: it[2], cat: c.id }; }); });
+
+  var eur = function (n) { return "€" + n.toFixed(2).replace(".", ","); };
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]; }); };
+
+  var tabsEl = document.getElementById("tabs");
+  var grid = document.getElementById("menuGrid");
+  var current = MENU[0].id;
+
+  MENU.forEach(function (c) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "tab"; b.setAttribute("role", "tab");
+    b.dataset.cat = c.id; b.textContent = c.name;
+    b.addEventListener("click", function () { current = c.id; renderTabs(); renderGrid(); b.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" }); });
+    tabsEl.appendChild(b);
+  });
+
+  function renderTabs() {
+    Array.prototype.forEach.call(tabsEl.children, function (b) { b.setAttribute("aria-selected", b.dataset.cat === current ? "true" : "false"); });
+  }
+
+  function qtyControls(name) {
+    var q = qty[name] || 0;
+    if (!q) return '<button class="qb" type="button" data-add="' + esc(name) + '" aria-label="Aggiungi ' + esc(name) + '">+</button>';
+    return '<div class="qty">' +
+      '<button class="qb minus" type="button" data-sub="' + esc(name) + '" aria-label="Togli uno: ' + esc(name) + '">−</button>' +
+      '<span class="qn" aria-live="polite">' + q + '</span>' +
+      '<button class="qb" type="button" data-add="' + esc(name) + '" aria-label="Aggiungi uno: ' + esc(name) + '">+</button></div>';
+  }
+
+  function renderGrid() {
+    var cat = MENU.filter(function (c) { return c.id === current; })[0];
+    grid.innerHTML = cat.items.map(function (it) {
+      return '<article class="item"><div><h3>' + esc(it[0]) + '</h3><p>' + esc(it[1]) + '</p></div>' +
+        '<div class="item-side"><span class="price">' + eur(it[2]) + '</span>' + qtyControls(it[0]) + '</div></article>';
+    }).join("");
+  }
+
+  function add(name) { if (!qty[name]) { qty[name] = 0; order.push(name); } qty[name]++; update(); }
+  function sub(name) { if (!qty[name]) return; qty[name]--; if (qty[name] <= 0) { delete qty[name]; order = order.filter(function (n) { return n !== name; }); } update(); }
+
+  function totals() {
+    var count = 0, sum = 0;
+    order.forEach(function (n) { count += qty[n]; sum += qty[n] * byName[n].price; });
+    return { count: count, sum: sum };
+  }
+
+  function waLink() {
+    var t = totals();
+    var lines = ["Ciao! Vorrei ordinare da Pizzeria Acqua e Farina:", ""];
+    order.forEach(function (n) { lines.push("• " + qty[n] + "x " + n + " — " + eur(qty[n] * byName[n].price)); });
+    lines.push("", "Totale: " + eur(t.sum));
+    return "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(lines.join("\n"));
+  }
+
+  var cartbar = document.getElementById("cartbar");
+  var sheet = document.getElementById("sheet");
+  var backdrop = document.getElementById("backdrop");
+
+  function renderSheet() {
+    var list = document.getElementById("sheetList");
+    if (!order.length) { list.innerHTML = '<p class="empty">Il tuo ordine è vuoto.</p>'; return; }
+    list.innerHTML = order.map(function (n) {
+      return '<div class="srow"><div><b>' + esc(n) + '</b><span>' + eur(byName[n].price) + ' cad.</span></div>' + qtyControls(n) + '</div>';
+    }).join("");
+  }
+
+  function update() {
+    var t = totals();
+    renderGrid();
+    renderSheet();
+    document.getElementById("cartLabel").textContent = "Il tuo ordine · " + t.count + (t.count === 1 ? " articolo" : " articoli");
+    document.getElementById("cartTotal").textContent = eur(t.sum);
+    document.getElementById("sheetTotal").textContent = eur(t.sum);
+    var link = waLink();
+    document.getElementById("cartSend").href = link;
+    document.getElementById("sheetSend").href = link;
+    cartbar.classList.toggle("show", t.count > 0);
+    if (t.count === 0) closeSheet();
+  }
+
+  function openSheet() { if (!order.length) return; sheet.classList.add("show"); backdrop.classList.add("show"); sheet.setAttribute("aria-hidden", "false"); }
+  function closeSheet() { sheet.classList.remove("show"); backdrop.classList.remove("show"); sheet.setAttribute("aria-hidden", "true"); }
+
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("[data-add]");
+    if (a) { add(a.getAttribute("data-add")); return; }
+    var s = e.target.closest("[data-sub]");
+    if (s) { sub(s.getAttribute("data-sub")); return; }
+  });
+  cartbar.addEventListener("click", function (e) { if (e.target.closest("#cartSend")) { e.stopPropagation(); return; } openSheet(); });
+  cartbar.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openSheet(); } });
+  document.getElementById("sheetClose").addEventListener("click", closeSheet);
+  backdrop.addEventListener("click", closeSheet);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheet(); });
+
+  renderTabs();
+  update();
+})();
+</script>
+</body>
+</html>
